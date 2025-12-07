@@ -1,0 +1,42 @@
+<!-- Success message (custom flag) -->
+{% comment %} {% if success %}
+    <div class="alert alert-success" role="alert">
+        Your message has been sent successfully!
+    </div>
+{% endif %} {% endcomment %}
+
+<!-- Field errors -->
+{% for field in form %}
+    {% if field.errors %}
+        <div class="col-12">
+            <span class="fw-bold">{{ field.label }}</span>
+            {% for error in field.errors %}
+                <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endfor %}
+
+<!-- Non-field errors -->
+{% if form.non_field_errors %}
+    <div class="col-12">
+        {% for error in form.non_field_errors %}
+            <div class="text-danger">{{ error }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<!-- Django messages -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert 
+            {% if 'success' in message.tags %}alert-success
+            {% else %}alert-danger
+            {% endif %}
+        " role="alert">
+            <h1 style="font-size: 20px; color: green;">
+                {{ message }}
+            </h1>
+        </div>
+    {% endfor %}
+{% endif %}
